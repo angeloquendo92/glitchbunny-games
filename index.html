@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glitchbunny | Indie Dark & Spooky Game Studio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;800;900&family=Creepster&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#0a0a0f',
+                        panelbg: '#12111a',
+                        cardbg: '#181622',
+                        neonpurple: '#a855f7',
+                        electricpurple: '#9333ea',
+                        mintcyan: '#06b6d4',
+                        eeriecyan: '#14b8a6',
+                        gothred: '#ef4444'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        cyber: ['Orbitron', 'sans-serif'],
+                        spooky: ['Creepster', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Neon Glows & Glitch FX */
+        .neon-shadow-purple {
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.35);
+        }
+        .neon-shadow-cyan {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.35);
+        }
+        .neon-border-glow {
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            transition: all 0.3s ease;
+        }
+        .neon-border-glow:hover {
+            border-color: rgba(6, 182, 212, 0.8);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+        .glitch-text {
+            position: relative;
+            text-shadow: 0.05em 0 0 rgba(239, 68, 68, 0.75),
+                        -0.025em -0.05em 0 rgba(6, 182, 212, 0.75),
+                        0.025em 0.05em 0 rgba(168, 85, 247, 0.75);
+            animation: glitch 3s infinite;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 2px 2px 0px #ef4444, -2px -2px 0px #06b6d4; }
+            14% { text-shadow: 2px 2px 0px #ef4444, -2px -2px 0px #06b6d4; }
+            15% { text-shadow: -2px -2px 0px #ef4444, 2px 2px 0px #06b6d4; }
+            16% { text-shadow: 2px 2px 0px #ef4444, -2px -2px 0px #06b6d4; }
+            49% { text-shadow: 2px 2px 0px #ef4444, -2px -2px 0px #06b6d4; }
+            50% { text-shadow: -3px 2px 0px #a855f7, 3px -2px 0px #14b8a6; }
+            52% { text-shadow: 2px 2px 0px #ef4444, -2px -2px 0px #06b6d4; }
+            100% { text-shadow: 2px 2px 0px #ef4444, -2px -2px 0px #06b6d4; }
+        }
+        /* Custom modal scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #12111a;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #3b2a59;
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #9333ea;
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-gray-200 font-sans antialiased selection:bg-neonpurple selection:text-white">
+
+    <!-- Ambient Background Gradients -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-purple-900/20 rounded-full blur-[130px]"></div>
+        <div class="absolute top-1/3 -right-32 w-[30rem] h-[30rem] bg-cyan-900/15 rounded-full blur-[150px]"></div>
+        <div class="absolute -bottom-32 left-1/3 w-[36rem] h-[36rem] bg-indigo-950/20 rounded-full blur-[140px]"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-darkbg/90 backdrop-blur-md border-b border-purple-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-700 via-indigo-600 to-cyan-500 p-0.5 shadow-md shadow-purple-900/50 group-hover:scale-105 transition duration-300">
+                    <div class="w-full h-full bg-darkbg rounded-[10px] flex items-center justify-center">
+                        <svg class="w-6 h-6 text-cyan-400 group-hover:text-purple-400 transition" fill="currentColor" viewBox="0 0 24 24">
+                            <!-- Bunny / Skull stylized hybrid icon -->
+                            <path d="M12 2C10.5 2 9.5 4 8.5 7C7 4.5 5 2.5 3.5 3C2 3.5 2.5 7 4.5 10C3 11 2 13 2 15C2 19 6.5 22 12 22C17.5 22 22 19 22 15C22 13 21 11 19.5 10C21.5 7 22 3.5 20.5 3C19 2.5 17 4.5 15.5 7C14.5 4 13.5 2 12 2ZM9 14C9.8 14 10.5 14.7 10.5 15.5C10.5 16.3 9.8 17 9 17C8.2 17 7.5 16.3 7.5 15.5C7.5 14.7 8.2 14 9 14ZM15 14C15.8 14 16.5 14.7 16.5 15.5C16.5 16.3 15.8 17 15 17C14.2 17 13.5 16.3 13.5 15.5C13.5 14.7 14.2 14 15 14Z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-cyber font-extrabold text-2xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400">
+                        GLITCHBUNNY
+                    </span>
+                    <span class="block text-[10px] tracking-widest text-cyan-400/80 uppercase font-cyber -mt-1 font-semibold">STUDIOS</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#games" class="hover:text-cyan-400 transition text-gray-300">Games</a>
+                <a href="#in-dev" class="hover:text-cyan-400 transition text-gray-300">In Development</a>
+                <a href="#patch-notes" class="hover:text-cyan-400 transition text-gray-300">Patch Notes</a>
+                <a href="#about" class="hover:text-cyan-400 transition text-gray-300">About</a>
+                <button onclick="openModal('tos-modal')" class="text-purple-400 hover:text-purple-300 transition">Terms & Legal</button>
+            </nav>
+
+            <!-- Action Button -->
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#games" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-purple-900/40 hover:shadow-purple-700/60 transition duration-300 transform active:scale-95">
+                    Play Crypt Guess
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-400 hover:text-white focus:outline-none p-2 rounded-lg">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-panelbg border-b border-purple-900/40 px-6 py-6 space-y-4">
+            <a href="#games" onclick="closeMobileMenu()" class="block text-base font-medium text-gray-300 hover:text-cyan-400">Games</a>
+            <a href="#in-dev" onclick="closeMobileMenu()" class="block text-base font-medium text-gray-300 hover:text-cyan-400">In Development</a>
+            <a href="#patch-notes" onclick="closeMobileMenu()" class="block text-base font-medium text-gray-300 hover:text-cyan-400">Patch Notes</a>
+            <a href="#about" onclick="closeMobileMenu()" class="block text-base font-medium text-gray-300 hover:text-cyan-400">About</a>
+            <button onclick="closeMobileMenu(); openModal('tos-modal')" class="block w-full text-left text-base font-medium text-purple-400 hover:text-purple-300">Terms & Legal</button>
+            <div class="pt-4 border-t border-purple-900/30">
+                <a href="#games" onclick="closeMobileMenu()" class="block text-center py-3 rounded-xl bg-purple-600 text-white font-semibold text-sm">
+                    Play Crypt Guess
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10">
+
+        <!-- Hero Section -->
+        <section class="py-20 md:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col items-center text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-purple-950/60 border border-purple-700/40 text-purple-300 text-xs sm:text-sm font-medium mb-8">
+                <span class="w-2 h-2 rounded-full bg-mintcyan animate-ping"></span>
+                <span>CRYPT GUESS v1.0.2 OUT NOW ON GOOGLE PLAY</span>
+            </div>
+
+            <!-- Main Heading with Glitch Effect -->
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold font-cyber tracking-tight text-white max-w-4xl leading-tight sm:leading-none mb-6">
+                DARK. ATMOSPHERIC. <br>
+                <span class="glitch-text text-transparent bg-clip-text bg-gradient-to-r from-neonpurple via-pink-500 to-mintcyan">UNAPOLOGETICALLY SPOOKY.</span>
+            </h1>
+
+            <p class="max-w-2xl text-gray-400 text-base sm:text-lg mb-10 leading-relaxed font-light">
+                Glitchbunny is an independent game studio crafting psychological horror thrillers, gothic crypt puzzles, and experimental dark mobile experiences.
+            </p>
+
+            <!-- Call to Actions -->
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                <a href="#games" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-neonpurple via-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-cyber text-sm font-semibold tracking-wider neon-shadow-purple transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>EXPLORE GAMES</span>
+                </a>
+                <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-cardbg border border-purple-800/40 hover:border-cyan-500/60 text-gray-300 hover:text-white font-cyber text-sm font-semibold tracking-wider transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center space-x-2">
+                    <svg class="w-5 h-5 text-cyan-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    <span>COMMUNITY & STREAMS</span>
+                </a>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="mt-16 grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-12 pt-10 border-t border-purple-900/30 max-w-3xl w-full">
+                <div>
+                    <span class="block font-cyber text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">100%</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest mt-1 block">Indie Made</span>
+                </div>
+                <div>
+                    <span class="block font-cyber text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400">120 FPS</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest mt-1 block">Foldable Ready</span>
+                </div>
+                <div class="col-span-2 sm:col-span-1">
+                    <span class="block font-cyber text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">0 P2W</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest mt-1 block">No Pay-To-Win</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Games Section -->
+        <section id="games" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-cyan-400 font-cyber text-xs tracking-widest uppercase font-semibold">Flagship Release</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-cyber text-white mt-2">FEATURED GAMES</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-cyan-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Main Game Card: Crypt Guess -->
+            <div class="bg-panelbg border border-purple-800/40 rounded-3xl overflow-hidden shadow-2xl neon-shadow-purple relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-10 items-center">
+                    
+                    <!-- Left: Graphic Mockup -->
+                    <div class="lg:col-span-6 flex flex-col items-center justify-center">
+                        <div class="relative w-full max-w-md aspect-square rounded-2xl overflow-hidden bg-cardbg border border-purple-700/50 flex flex-col items-center justify-center p-6 text-center group">
+                            <!-- Background spooky elements simulation -->
+                            <div class="absolute inset-0 bg-gradient-to-b from-purple-950/40 via-cardbg to-darkbg"></div>
+                            
+                            <!-- Skeleton & Crypt SVG Graphic Art -->
+                            <div class="relative z-10 w-44 h-44 sm:w-56 sm:h-56 rounded-2xl bg-darkbg border-2 border-neonpurple/50 flex items-center justify-center shadow-lg shadow-purple-950 p-4">
+                                <svg class="w-full h-full text-purple-400" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                                    <!-- Tombstone coffin frame -->
+                                    <path d="M30 10 L70 10 L85 45 L70 95 L30 95 L15 45 Z" stroke="#a855f7" stroke-width="2.5" fill="#12111a"/>
+                                    <!-- Glow eyes skeleton -->
+                                    <circle cx="50" cy="35" r="14" stroke="#e2e8f0" stroke-width="2" fill="#1e1b2e"/>
+                                    <circle cx="45" cy="34" r="3" fill="#06b6d4" class="animate-pulse"/>
+                                    <circle cx="55" cy="34" r="3" fill="#06b6d4" class="animate-pulse"/>
+                                    <path d="M46 43 Q50 46 54 43" stroke="#e2e8f0" stroke-width="2"/>
+                                    <path d="M50 49 L50 72 M42 56 L58 56 M44 64 L56 64" stroke="#e2e8f0" stroke-width="2"/>
+                                    <!-- Question mark stone -->
+                                    <rect x="36" y="74" width="28" height="15" rx="3" stroke="#06b6d4" stroke-width="1.5" fill="#0f172a"/>
+                                    <text x="50" y="86" font-family="'Orbitron', sans-serif" font-size="12" fill="#06b6d4" text-anchor="middle" font-weight="bold">?</text>
+                                </svg>
+                            </div>
+
+                            <span class="relative z-10 mt-5 font-cyber text-xs tracking-widest text-cyan-400 uppercase font-semibold">Gothic Tombstone Word Mystery</span>
+                            <span class="relative z-10 text-xs text-gray-500 mt-1">Single-Player • Offline Capable • No Pressure Timers</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Info & Downloads -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="flex items-center space-x-3">
+                            <span class="px-3 py-1 rounded-md bg-emerald-950/80 border border-emerald-600/50 text-emerald-300 font-cyber text-xs font-semibold tracking-wider">
+                                AVAILABLE NOW
+                            </span>
+                            <span class="text-xs text-gray-400">Version 1.0.2</span>
+                        </div>
+
+                        <h3 class="text-3xl sm:text-4xl font-extrabold font-cyber text-white">CRYPT GUESS</h3>
+
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Step into the foggy cathedral graveyard. In <span class="text-purple-400 font-medium">Crypt Guess</span>, each incorrect letter guess unseals the tombstone deeper. Solve chilling cryptic riddles and vocabulary puzzles before midnight strikes.
+                        </p>
+
+                        <!-- Highlights List -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <div class="flex items-center space-x-2 text-sm text-gray-300">
+                                <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <span>Foldable Screen Optimized</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-sm text-gray-300">
+                                <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <span>Spooky Custom Soundscapes</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-sm text-gray-300">
+                                <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <span>Earnable Tomb Cosmetics</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-sm text-gray-300">
+                                <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <span>Optional Rewarded Hints</span>
+                            </div>
+                        </div>
+
+                        <!-- CTA / Download Buttons -->
+                        <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                            <a href="https://play.google.com/store/apps" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-neonpurple to-electricpurple hover:from-purple-500 hover:to-indigo-500 text-white font-cyber text-xs sm:text-sm font-semibold tracking-wider flex items-center justify-center space-x-3 shadow-lg shadow-purple-900/40 hover:shadow-purple-700/60 transition">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.5 1.5 0 0 1-.61-.926V2.74a1.5 1.5 0 0 1 .609-.926zm11.233 11.237L17.7 15.908l-12.87 7.43a1.5 1.5 0 0 1-1.021.162l11.033-10.45zm0-2.102L3.809.499A1.5 1.5 0 0 1 4.83.661l12.87 7.43-2.858 2.857zm1.06 1.051l3.52 2.032a1.5 1.5 0 0 0 0-2.597l-3.52-2.032-.707.708.707.707z"/></svg>
+                                <span>GET IT ON GOOGLE PLAY</span>
+                            </a>
+                            <a href="#patch-notes" class="px-5 py-3.5 rounded-xl bg-cardbg border border-purple-800/40 hover:border-cyan-500/50 text-gray-300 hover:text-white font-cyber text-xs sm:text-sm font-semibold tracking-wider flex items-center justify-center space-x-2 transition">
+                                <span>PATCH NOTES</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- In-Development & Pipeline Section -->
+        <section id="in-dev" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-purple-400 font-cyber text-xs tracking-widest uppercase font-semibold">Under Construction</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-cyber text-white mt-2">IN THE PIPELINE</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-cyan-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1: Mortuary / Haunted House Horror -->
+                <div class="bg-cardbg border border-purple-900/40 rounded-2xl p-6 sm:p-8 relative neon-border-glow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded bg-purple-900/40 border border-purple-700/50 text-purple-300 font-cyber text-[11px] font-semibold tracking-wider">
+                                PROTOTYPE PHASE
+                            </span>
+                            <span class="text-xs text-cyan-400 font-cyber font-medium">EST. 2027</span>
+                        </div>
+                        <h3 class="text-2xl font-bold font-cyber text-white mb-3">Project: Mortuary Crypt (W.I.P.)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            A first-person survival horror experience. You take the night shift at an abandoned underground preparation room where the bodies don't stay still. Inspired by classic psychological dread and procedural haunt mechanics.
+                        </p>
+
+                        <!-- Progress Bar -->
+                        <div class="space-y-2 mb-6">
+                            <div class="flex justify-between text-xs font-cyber">
+                                <span class="text-gray-400">Core Mechanics & Physics</span>
+                                <span class="text-cyan-400 font-bold">45% Complete</span>
+                            </div>
+                            <div class="w-full bg-darkbg h-2 rounded-full overflow-hidden border border-purple-900/30">
+                                <div class="bg-gradient-to-r from-purple-500 to-cyan-400 h-full rounded-full" style="width: 45%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-purple-900/30 flex items-center justify-between text-xs text-gray-500">
+                        <span>Engine: Godot 4 / Custom C#</span>
+                        <span class="text-purple-400">PC & Mobile Ports Planned</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Midnight Whisper -->
+                <div class="bg-cardbg border border-purple-900/40 rounded-2xl p-6 sm:p-8 relative neon-border-glow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded bg-cyan-950/40 border border-cyan-700/50 text-cyan-300 font-cyber text-[11px] font-semibold tracking-wider">
+                                PRE-PRODUCTION
+                            </span>
+                            <span class="text-xs text-cyan-400 font-cyber font-medium">CONCEPT</span>
+                        </div>
+                        <h3 class="text-2xl font-bold font-cyber text-white mb-3">Nightshift Graveyard (Working Title)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            A retro PSX-styled atmospheric simulator. Manage security cameras, lock rusted crypt gates, and survive eerie supernatural apparitions roaming the grounds before daybreak.
+                        </p>
+
+                        <!-- Progress Bar -->
+                        <div class="space-y-2 mb-6">
+                            <div class="flex justify-between text-xs font-cyber">
+                                <span class="text-gray-400">Audio Design & Lore Writing</span>
+                                <span class="text-purple-400 font-bold">20% Complete</span>
+                            </div>
+                            <div class="w-full bg-darkbg h-2 rounded-full overflow-hidden border border-purple-900/30">
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-600 h-full rounded-full" style="width: 20%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-purple-900/30 flex items-center justify-between text-xs text-gray-500">
+                        <span>Target: Android & iOS</span>
+                        <span class="text-cyan-400">Community Playtesting Soon</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Patch Notes & Roadmap Section -->
+        <section id="patch-notes" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-cyan-400 font-cyber text-xs tracking-widest uppercase font-semibold">Changelog & Updates</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-cyber text-white mt-2">PATCH NOTES</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-cyan-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-6">
+                <!-- Patch v1.0.2 -->
+                <div class="bg-cardbg border border-purple-900/40 rounded-2xl p-6 sm:p-8 neon-border-glow">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-4 border-b border-purple-900/30">
+                        <div>
+                            <span class="font-cyber font-bold text-xl text-white">Crypt Guess — Patch v1.0.2</span>
+                            <span class="block text-xs text-purple-400 mt-0.5">Google Play Release Hotfix</span>
+                        </div>
+                        <span class="text-xs font-cyber text-cyan-400 bg-cyan-950/60 border border-cyan-800/40 px-3 py-1 rounded-full self-start sm:self-auto">
+                            LATEST UPDATE
+                        </span>
+                    </div>
+
+                    <div class="space-y-4 text-sm text-gray-300">
+                        <div>
+                            <h4 class="text-xs font-cyber uppercase tracking-wider text-purple-300 mb-2">✨ Optimizations & Hardware Support</h4>
+                            <ul class="list-disc list-inside space-y-1 text-gray-400 text-xs sm:text-sm">
+                                <li>Added adaptive UI support for foldable screen devices (1:1 and 4:3 inner displays).</li>
+                                <li>Polished high-refresh 120Hz display responsiveness during fast letter tap sequences.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-cyber uppercase tracking-wider text-cyan-300 mb-2">🔧 Audio & Bug Fixes</h4>
+                            <ul class="list-disc list-inside space-y-1 text-gray-400 text-xs sm:text-sm">
+                                <li>Resolved an intermittent issue where grave creak sound effects failed to trigger on game over.</li>
+                                <li>Optimized rewarded ad SDK initialization to prevent memory leaks on low-end devices.</li>
+                                <li>Fixed letter repetition glitch on the 5th coffin phase.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patch v1.0.1 -->
+                <div class="bg-panelbg border border-purple-900/20 rounded-2xl p-6 text-gray-400">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-cyber font-semibold text-base text-gray-300">Crypt Guess — Patch v1.0.1</span>
+                        <span class="text-xs text-gray-500">Day 1 Polish</span>
+                    </div>
+                    <ul class="list-disc list-inside space-y-1 text-xs">
+                        <li>Introduced 150+ new vocabulary words to the gothic tomb riddle library.</li>
+                        <li>Balanced hint coin rewards and fixed GDPR consent dialog crash on Android 14.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us & Studio Philosophy -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="bg-gradient-to-b from-panelbg to-darkbg border border-purple-900/40 rounded-3xl p-8 sm:p-14 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="text-cyan-400 font-cyber text-xs tracking-widest uppercase font-semibold">Behind The Studio</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold font-cyber text-white">THE GLITCHBUNNY PHILOSOPHY</h2>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Glitchbunny was founded with one goal: to create haunting, memorable gaming experiences that respect the player's time and intelligence. We build games with passion—no predatory paywalls, no fake progress timers, just pure atmosphere, tension, and craftsmanship.
+                        </p>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Catch our live development sessions, playthroughs, and horror game analysis streams on Twitch and YouTube. Your feedback directly shapes our future patches and game prototypes!
+                        </p>
+
+                        <!-- Social & Stream Links -->
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-purple-950/70 border border-purple-700/50 text-purple-300 hover:text-white hover:bg-purple-900 transition text-xs font-cyber flex items-center space-x-2">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+                                <span>Twitch Streams</span>
+                            </a>
+                            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-red-950/70 border border-red-700/50 text-red-300 hover:text-white hover:bg-red-900 transition text-xs font-cyber flex items-center space-x-2">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                <span>YouTube Channel</span>
+                            </a>
+                            <a href="mailto:support@glitchbunny.com" class="px-4 py-2 rounded-xl bg-cyan-950/70 border border-cyan-700/50 text-cyan-300 hover:text-white hover:bg-cyan-900 transition text-xs font-cyber flex items-center space-x-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                <span>Contact & Press</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Graphic / Identity Card -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-xs p-6 bg-darkbg border border-purple-800/40 rounded-2xl text-center space-y-4">
+                            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-purple-600 to-cyan-400 p-1 flex items-center justify-center">
+                                <div class="w-full h-full bg-panelbg rounded-full flex items-center justify-center font-cyber font-bold text-2xl text-white">
+                                    GB
+                                </div>
+                            </div>
+                            <h4 class="font-cyber font-bold text-lg text-white">Glitchbunny Studio</h4>
+                            <p class="text-xs text-gray-400">Crafting atmospheric puzzles & dark survival adventures from our underground lab.</p>
+                            <div class="pt-2">
+                                <span class="inline-block text-[11px] font-cyber text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-3 py-1 rounded-full">
+                                    ● OPEN FOR COLLABS
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-panelbg border-t border-purple-900/40 pt-12 pb-8 text-gray-400 text-sm relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+                <!-- Col 1: Brand -->
+                <div class="space-y-3">
+                    <span class="font-cyber font-extrabold text-lg text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+                        GLITCHBUNNY
+                    </span>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Independent dark, gothic, and horror video games for mobile, PC, and beyond.
+                    </p>
+                </div>
+
+                <!-- Col 2: Navigation -->
+                <div>
+                    <h5 class="font-cyber text-xs uppercase tracking-wider text-purple-300 font-semibold mb-3">Navigation</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#games" class="hover:text-cyan-400 transition">Crypt Guess</a></li>
+                        <li><a href="#in-dev" class="hover:text-cyan-400 transition">In Development</a></li>
+                        <li><a href="#patch-notes" class="hover:text-cyan-400 transition">Changelogs</a></li>
+                        <li><a href="#about" class="hover:text-cyan-400 transition">About Studio</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Legal & Store Policy -->
+                <div>
+                    <h5 class="font-cyber text-xs uppercase tracking-wider text-purple-300 font-semibold mb-3">Legal & Compliance</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="openModal('tos-modal')" class="hover:text-cyan-400 transition text-left">Terms of Service (ToS)</button></li>
+                        <li><button onclick="openModal('privacy-modal')" class="hover:text-cyan-400 transition text-left">Privacy Policy</button></li>
+                        <li><button onclick="openModal('eula-modal')" class="hover:text-cyan-400 transition text-left">EULA & Virtual Goods</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Stay Updated -->
+                <div>
+                    <h5 class="font-cyber text-xs uppercase tracking-wider text-purple-300 font-semibold mb-3">Community</h5>
+                    <p class="text-xs text-gray-400 mb-3">Join us for stream notifications, playtests, and patch release alerts.</p>
+                    <div class="flex space-x-3 text-gray-400">
+                        <a href="https://twitch.tv" class="hover:text-purple-400 transition" title="Twitch">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+                        </a>
+                        <a href="https://youtube.com" class="hover:text-red-400 transition" title="YouTube">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-purple-900/30 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p>&copy; <span id="current-year"></span> Glitchbunny Studio. All rights reserved. Crypt Guess and related logos are trademarks of Glitchbunny.</p>
+                <p>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- LEGAL MODALS (Terms of Service, Privacy)   -->
+    <!-- ========================================== -->
+
+    <!-- Terms of Service Modal -->
+    <div id="tos-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-panelbg border border-purple-700/60 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl neon-shadow-purple overflow-hidden">
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-purple-900/40 flex items-center justify-between">
+                <div>
+                    <h3 class="font-cyber font-bold text-xl text-white">TERMS OF SERVICE & LICENSE</h3>
+                    <p class="text-xs text-purple-400">Glitchbunny Studio • Last Updated: December 2026</p>
+                </div>
+                <button onclick="closeModal('tos-modal')" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-purple-900/40 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto custom-scroll text-sm text-gray-300 space-y-4 leading-relaxed">
+                <h4 class="font-cyber text-sm font-semibold text-cyan-400">1. Acceptance of Terms</h4>
+                <p>
+                    By downloading, installing, accessing, or playing games produced by Glitchbunny Studio (including "Crypt Guess" and any associated digital applications, services, or websites), you agree to be bound by these Terms of Service. If you do not agree, do not install or use our software.
+                </p>
+
+                <h4 class="font-cyber text-sm font-semibold text-cyan-400">2. Limited Software License</h4>
+                <p>
+                    Glitchbunny grants you a non-exclusive, non-transferable, revocable license to use our applications for personal, non-commercial entertainment on supported mobile devices and operating systems. You may not reverse engineer, decompile, modify, or distribute our game files or proprietary art assets.
+                </p>
+
+                <h4 class="font-cyber text-sm font-semibold text-cyan-400">3. Virtual Goods & In-Game Currency</h4>
+                <p>
+                    Our games may provide virtual items (such as hint tokens, cosmetic tombstone skins, or theme packs). Virtual items have no real-world monetary value and cannot be exchanged for fiat currency. Glitchbunny reserves the right to manage, regulate, and rebalance in-game virtual currencies.
+                </p>
+
+                <h4 class="font-cyber text-sm font-semibold text-cyan-400">4. Advertising & Monetization</h4>
+                <p>
+                    Games offered free of charge may serve third-party banner, interstitial, or rewarded video advertisements (e.g., via Google AdMob). Glitchbunny is not responsible for the content, privacy policies, or practices of third-party ad networks.
+                </p>
+
+                <h4 class="font-cyber text-sm font-semibold text-cyan-400">5. Anti-Cheat & Conduct Policy</h4>
+                <p>
+                    Any attempt to alter game memory, manipulate save data, bypass ad mechanics, exploit bugs for leaderboard manipulation, or employ automation bots constitutes a material breach of this agreement and results in immediate revocation of your license.
+                </p>
+
+                <h4 class="font-cyber text-sm font-semibold text-cyan-400">6. Limitation of Liability</h4>
+                <p>
+                    Glitchbunny games are provided on an "AS IS" and "AS AVAILABLE" basis without warranty of any kind. Under no circumstances will Glitchbunny be liable for any direct, indirect, incidental, or consequential damages resulting from the use or inability to use our applications.
+                </p>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 border-t border-purple-900/40 flex justify-end bg-cardbg">
+                <button onclick="closeModal('tos-modal')" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-cyber text-xs font-semibold tracking-wider transition">
+                    CLOSE WINDOW
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacy-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-panelbg border border-cyan-700/60 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl neon-shadow-cyan overflow-hidden">
+            <div class="p-6 border-b border-purple-900/40 flex items-center justify-between">
+                <div>
+                    <h3 class="font-cyber font-bold text-xl text-white">PRIVACY POLICY</h3>
+                    <p class="text-xs text-cyan-400">Glitchbunny Studio • Mobile & Website Compliance</p>
+                </div>
+                <button onclick="closeModal('privacy-modal')" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-cyan-900/40 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto custom-scroll text-sm text-gray-300 space-y-4 leading-relaxed">
+                <p>
+                    Glitchbunny values your privacy. We design our games to minimize data collection wherever possible.
+                </p>
+                <h4 class="font-cyber text-sm font-semibold text-purple-400">Information We Collect</h4>
+                <p>
+                    We do not collect sensitive personal identification (such as names, addresses, or phone numbers) without your direct consent. Automated telemetry such as anonymous crash logs, device hardware models, and OS versions may be gathered via Google Play Services to ensure compatibility.
+                </p>
+                <h4 class="font-cyber text-sm font-semibold text-purple-400">Third-Party Services & Ads</h4>
+                <p>
+                    Our games utilize Google Play Services and Google AdMob. These services may collect unique device identifiers and advertising IDs to deliver personalized or contextual advertisements in compliance with GDPR and CCPA regulations.
+                </p>
+            </div>
+
+            <div class="p-4 border-t border-purple-900/40 flex justify-end bg-cardbg">
+                <button onclick="closeModal('privacy-modal')" class="px-5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-cyber text-xs font-semibold tracking-wider transition">
+                    CLOSE WINDOW
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EULA Modal -->
+    <div id="eula-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-panelbg border border-purple-700/60 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-purple-900/40 flex items-center justify-between">
+                <div>
+                    <h3 class="font-cyber font-bold text-xl text-white">END USER LICENSE AGREEMENT (EULA)</h3>
+                    <p class="text-xs text-purple-400">Crypt Guess & Future Software Releases</p>
+                </div>
+                <button onclick="closeModal('eula-modal')" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-purple-900/40 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto custom-scroll text-sm text-gray-300 space-y-4 leading-relaxed">
+                <p>
+                    This EULA governs your rights to install and play Glitchbunny software on compatible devices. You agree to use the software in accordance with all applicable local, state, and international laws.
+                </p>
+                <p>
+                    All intellectual property, character designs, game scripts, audio tracks, and codebases remain the exclusive property of Glitchbunny Studio.
+                </p>
+            </div>
+
+            <div class="p-4 border-t border-purple-900/40 flex justify-end bg-cardbg">
+                <button onclick="closeModal('eula-modal')" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-cyber text-xs font-semibold tracking-wider transition">
+                    CLOSE WINDOW
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client-Side Scripts -->
+    <script>
+        // Set dynamic copyright year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Modal Handlers
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal on outside backdrop click
+        window.addEventListener('click', (e) => {
+            ['tos-modal', 'privacy-modal', 'eula-modal'].forEach(id => {
+                const modal = document.getElementById(id);
+                if (e.target === modal) {
+                    closeModal(id);
+                }
+            });
+        });
+
+        // Close on Escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['tos-modal', 'privacy-modal', 'eula-modal'].forEach(id => closeModal(id));
+            }
+        });
+    </script>
+</body>
+</html>
