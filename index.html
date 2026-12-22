@@ -113,15 +113,15 @@
             </a>
 
             <!-- Desktop Nav Links -->
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
-                <a href="#games" class="hover:text-cyan-400 transition text-gray-300">Games</a>
-                <a href="store.html" class="hover:text-cyan-400 transition text-gray-300">Store</a>
-                <a href="#in-dev" class="hover:text-cyan-400 transition text-gray-300">In Development</a>
-                <a href="#patch-notes" class="hover:text-cyan-400 transition text-gray-300">Patch Notes</a>
-                <a href="#about" class="hover:text-cyan-400 transition text-gray-300">About</a>
-                <button onclick="openModal('tos-modal')" class="text-purple-400 hover:text-purple-300 transition">Terms & Legal</button>
-            </nav>
-
+<nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+    <a href="index.html" class="hover:text-cyan-400 transition text-cyan-400">Home</a>
+    <a href="#games" class="hover:text-cyan-400 transition text-gray-300">Games</a>
+    <a href="store.html" class="hover:text-cyan-400 transition text-gray-300">Store</a>
+    <a href="#in-dev" class="hover:text-cyan-400 transition text-gray-300">In Development</a>
+    <a href="#patch-notes" class="hover:text-cyan-400 transition text-gray-300">Patch Notes</a>
+    <a href="#about" class="hover:text-cyan-400 transition text-gray-300">About</a>
+    <button onclick="openModal('tos-modal')" class="text-purple-400 hover:text-purple-300 transition">Terms & Legal</button>
+</nav>
             <!-- Action Button -->
             <div class="hidden md:flex items-center space-x-4">
                 <a href="#games" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-purple-900/40 hover:shadow-purple-700/60 transition duration-300 transform active:scale-95">
@@ -491,8 +491,16 @@
                 <div>
                     <h5 class="font-cyber text-xs uppercase tracking-wider text-purple-300 font-semibold mb-3">Legal & Compliance</h5>
                     <ul class="space-y-2 text-xs">
-                        <li><button onclick="openModal('tos-modal')" class="hover:text-cyan-400 transition text-left">Terms of Service (ToS)</button></li>
-                        <li><button onclick="openModal('privacy-modal')" class="hover:text-cyan-400 transition text-left">Privacy Policy</button></li>
+                        <li>
+                            <a href="terms.html" class="hover:text-cyan-400 transition text-left">
+                            Terms of Service (ToS)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="privacy.html" class="hover:text-cyan-400 transition text-left">
+                            Privacy Policy
+                            </a>
+                        </li>
                         <li><button onclick="openModal('eula-modal')" class="hover:text-cyan-400 transition text-left">EULA & Virtual Goods</button></li>
                     </ul>
                 </div>
