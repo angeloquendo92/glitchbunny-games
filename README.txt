@@ -1,7 +1,7 @@
 GLITCHBUNNY WEBSITE STARTER
 ==========================
 Upload the CONTENTS of this folder to the root of your GitHub Pages repository.
-
+ 
 Included:
 index.html (original Gemini homepage updated with current version/support details and Store navigation)
 store.html, development.html, updates.html, about.html, support.html
